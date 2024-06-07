@@ -1,0 +1,35 @@
+{
+  "name": "@hiveio/honeycomb",
+  "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
+  "description": "Meta package pointing to the set of Hive-related packages using same versions of their dependencies",
+  "packageManager": "npm@10.2.3+sha256.9316bf3da0a0ec6b81eb83784539098a0e802246d8269c45797a87a6a82a62bf",
+  "files": [
+    "LICENSE.md",
+    "README.md",
+    "npm-shrinkwrap.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.syncad.com/hive/honeycomb.git"
+  },
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": false,
+  "overrides": {
+    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
+    "@hiveio/wax": "0.3.8-stable.240604171105"
+  },
+  "dependencies": {
+    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
+    "@hiveio/wax": "0.3.8-stable.240604171105",
+    "@hiveio/hb-auth": "0.0.1-stable.240605130732",
+    "@hiveio/workerbee": "0.4.1"
+  },
+  "engines": {
+    "node": ">= 18"
+  },
+  "publishConfig": {
+    "registry": "https://RegistryPlaceholder",
+    "tag": "DistTagPlaceholder"
+  }
+}
