@@ -10,7 +10,7 @@ Install this meta package:
 npm install @hiveio/honeycomb
 ```
 
-Safely use Hive-related packages in code:
+Use Hive-related packages in code:
 
 ```js
 import '@hiveio/beekeeper';
@@ -19,9 +19,20 @@ import '@hiveio/hb-auth';
 import '@hiveio/workerbee';
 ```
 
+> Note: This works inly if you do not have other @hiveio packages installed!
+
+If you want to ensure your packages are using same versions, please use the following import pattern:
+
+```js
+import '@hiveio/honeycomb/beekeeper';
+import '@hiveio/honeycomb/wax';
+import '@hiveio/honeycomb/hb-auth';
+import '@hiveio/honeycomb/workerbee';
+```
+
 ### Special Configuration for `pnpm` Users
 
-If you prefer to use `pnpm`, you will need to make a special configuration in your project to ensure the proper functioning of our Hive-meta-package. `pnpm` uses a different approach to dependency hoisting, and as a result, some packages might not resolve correctly unless they are hoisted to the root `node_modules` directory.
+If you prefer to use `pnpm` and does not want to import packages using `@hiveio/honeycomb/wax` and so on, you will need to make a special configuration in your project to ensure the proper functioning of our Hive-meta-package. `pnpm` uses a different approach to dependency hoisting, and as a result, some packages might not resolve correctly unless they are hoisted to the root `node_modules` directory.
 
 To handle this, you need to add the following setting to your `.npmrc` file:
 
@@ -30,22 +41,6 @@ public-hoist-pattern[]=@hiveio/*
 ```
 
 By adding this setting, you instruct `pnpm` to hoist all packages under the `@hiveio` scope to the root `node_modules` directory. This ensures that our Hive-related packages will be resolved correctly, maintaining the stability and consistency that `npm shrinkwrap` provides.
-
-## Development
-
-### Why We Are Using `npm shrinkwrap`
-
-We use `npm shrinkwrap` for our project to ensure consistency and stability in package dependencies across different environments. Creating a `npm-shrinkwrap.json` file locks down the exact version of each package and its dependencies. This guarantees that every installation will have the same package versions, reducing the potential for "it works on my machine" scenarios and making our software more reliable.
-
-To read more about `npm shrinkwrap`, refer to the [official npm shrinkwrap documentation](https://docs.npmjs.com/cli/v8/configuring-npm/shrinkwrap-json).
-
-### Changing versions of dependencies in this meta-package
-
-After successfully updating dependencies in this meta-package, remember to update the [npm-shrinkwrap.json](npm-shrinkwrap.json) file in this repository.
-
-### Note on Package Managers
-
-We are not using `pnpm` nor `yarn` due to our reliance on `npm shrinkwrap`. While `pnpm` and `yarn` offer various advantages such as reduced disk space usage and faster installation times, they do not fully support `npm-shrinkwrap.json`. Our primary goal is to ensure a consistent and stable environment for all developers and deployment stages, which is best achieved with `npm shrinkwrap`.
 
 ## License
 
