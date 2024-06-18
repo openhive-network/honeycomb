@@ -1,0 +1,8 @@
+{
+  "name": "@hiveio/hb-auth",
+  "version": "0.0.1-stable.240618113457",
+  "dependencies": {
+    "@hiveio/hb-auth": "0.0.1-stable.240618113457"
+  },
+  "private": false
+}

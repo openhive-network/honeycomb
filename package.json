@@ -2,9 +2,7 @@
   "name": "@hiveio/honeycomb",
   "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "description": "Meta package pointing to the set of Hive-related packages using same versions of their dependencies",
-  "packageManager": "pnpm@9.1.1+sha256.9551e803dcb7a1839fdf5416153a844060c7bce013218ce823410532504ac10b",
   "files": [
-    "src",
     "LICENSE.md",
     "README.md"
   ],
@@ -12,82 +10,14 @@
     "type": "git",
     "url": "https://gitlab.syncad.com/hive/honeycomb.git"
   },
-  "exports": {
-    "./beekeeper": {
-      "node": {
-        "import": {
-          "types": "./src/beekeeper/node.d.ts",
-          "default": "./src/beekeeper/node.js"
-        }
-      },
-      "default": {
-        "import": {
-          "types": "./src/beekeeper/index.d.ts",
-          "default": "./src/beekeeper/index.js"
-        }
-      }
-    },
-    "./beekeeper/web": {
-      "default": {
-        "import": {
-          "types": "./src/beekeeper/index.d.ts",
-          "default": "./src/beekeeper/index.js"
-        }
-      }
-    },
-    "./beekeeper/node": {
-      "default": {
-        "import": {
-          "types": "./src/beekeeper/node.d.ts",
-          "default": "./src/beekeeper/node.js"
-        }
-      }
-    },
-    "./hb-auth": {
-      "default": {
-        "import": {
-          "types": "./src/hb-auth/index.d.ts",
-          "default": "./src/hb-auth/index.js"
-        }
-      }
-    },
-    "./hb-auth/worker": {
-      "default": {
-        "import": {
-          "default": "./src/hb-auth/worker.js"
-        }
-      }
-    },
-    "./wax": {
-      "default": {
-        "import": {
-          "types": "./src/wax/index.d.ts",
-          "default": "./src/wax/index.js"
-        }
-      }
-    },
-    "./workerbee": {
-      "default": {
-        "import": {
-          "types": "./src/workerbee/index.d.ts",
-          "default": "./src/workerbee/index.js"
-        }
-      }
-    },
-    "./package.json": "./package.json"
-  },
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": false,
-  "overrides": {
-    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
-    "@hiveio/wax": "0.3.8-stable.240604171105"
-  },
   "dependencies": {
-    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
-    "@hiveio/wax": "0.3.8-stable.240604171105",
-    "@hiveio/hb-auth": "0.0.1-stable.240605130732",
-    "@hiveio/workerbee": "0.4.1"
+    "@hiveio/wax": "workspace:*",
+    "@hiveio/beekeeper": "workspace:*",
+    "@hiveio/workerbee": "workspace:*",
+    "@hiveio/hb-auth": "workspace:*"
   },
   "engines": {
     "node": ">= 18"
