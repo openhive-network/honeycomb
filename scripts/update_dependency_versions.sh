@@ -56,7 +56,7 @@ if [ ${DO_CLEANUP} -eq 0 ]; then
     process_package_json "${f}"
   done
 
-  cleanup_file "${PROJECT_DIR}/package.json" # be sure there is no mods
+  #cleanup_file "${PROJECT_DIR}/package.json" # be sure there is no mods
 
   for p in "${!PROCESSED_PACKAGE_VERSIONS[@]}"
   do
