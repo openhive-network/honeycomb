@@ -1,8 +1,8 @@
 {
   "name": "@hiveio/workerbee",
-  "version": "0.4.1",
+  "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "dependencies": {
-    "@hiveio/workerbee": "0.4.1"
+    "@hiveio/workerbee": "latest"
   },
   "private": false
 }

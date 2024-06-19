@@ -1,8 +1,8 @@
 {
   "name": "@hiveio/wax",
-  "version": "0.3.8-stable.240604171105",
+  "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "dependencies": {
-    "@hiveio/wax": "0.3.8-stable.240604171105"
+    "@hiveio/wax": "stable"
   },
   "private": false
 }

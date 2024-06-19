@@ -1,8 +1,8 @@
 {
   "name": "@hiveio/beekeeper",
-  "version": "1.27.5-rc7-stable.240530185524",
+  "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "dependencies": {
-    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524"
+    "@hiveio/beekeeper": "stable"
   },
   "private": false
 }

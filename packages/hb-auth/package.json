@@ -1,8 +1,8 @@
 {
   "name": "@hiveio/hb-auth",
-  "version": "0.0.1-stable.240618113457",
+  "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "dependencies": {
-    "@hiveio/hb-auth": "0.0.1-stable.240618113457"
+    "@hiveio/hb-auth": "stable"
   },
   "private": false
 }
