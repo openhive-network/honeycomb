@@ -62,7 +62,7 @@ if [ ${DO_CLEANUP} -eq 0 ]; then
   do
     version="${PROCESSED_PACKAGE_VERSIONS[${p}]}"
     echo "Version collected for: ${p} is: ${version}"
-    adjust_overrides "${PROJECT_DIR}/package.json" "${p}" "${version}"
+    #adjust_overrides "${PROJECT_DIR}/package.json" "${p}" "${version}"
   done
 
   pnpm install --lockfile-only
