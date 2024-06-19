@@ -10,6 +10,12 @@
     "type": "git",
     "url": "https://gitlab.syncad.com/hive/honeycomb.git"
   },
+
+  "scripts": {
+    "prepack": "./scripts/update_dependency_versions.sh",
+    "postpack": "./scripts/update_dependency_versions.sh 1"
+  },
+
   "type": "module",
   "license": "SEE LICENSE IN LICENSE.md",
   "private": false,
