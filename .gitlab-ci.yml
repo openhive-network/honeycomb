@@ -1,0 +1,60 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  GIT_DEPTH: 0
+  GIT_STRATEGY: clone
+  GIT_SUBMODULE_STRATEGY: recursive
+  
+include:
+  - project: 'hive/common-ci-configuration'
+    ref: 20a9454548892608c8d2a4b9f32a2ec406a24a69
+    file:
+      - '/templates/npm_projects.gitlab-ci.yml'
+
+default:
+  tags:
+    - public-runner-docker
+
+build:
+  stage: build
+  extends: .npm_build_template
+  before_script:
+    - git config --global --add safe.directory '*'
+    - . "${NVM_DIR}/nvm.sh"  # This loads nvm environment
+    - nvm use "${NODEJS_VERSION}"  # Force usage of preconfigured NodeJS version
+    - ./scripts/update_dependency_versions.sh
+  
+  variables:
+    DIST_DIR: "$CI_PROJECT_DIR/dist"
+    NPM_PACKAGE_SCOPE: "@hiveio"
+    NPM_PACKAGE_NAME: "honeycomb"
+  artifacts:
+    paths:
+      - "${DIST_DIR}/*.tgz"
+      - "${DIST_DIR}/bundle/web-full.*"
+
+    when: always
+    expire_in: 1 week
+
+deploy_dev_package:
+  stage: deploy
+  extends: .npm_deploy_package_template
+  variables:
+    PACKAGE_TGZ_PATH: "${BUILT_PACKAGE_PATH}"
+    NPM_PACKAGE_SCOPE: "@hiveio"
+  needs:
+    - job: build
+      artifacts: true
+
+deploy_production_public_npm:
+  stage: deploy
+  extends: .registry_npmjs_org_deploy_package_template
+  variables:
+    NPM_PUBLISH_TOKEN: "$INTERNAL_HIDDEN_PUBLISH_TOKEN"
+    NPM_PACKAGE_NAME: "honeycomb"
+    PACKAGE_TGZ_PATH: "${BUILT_PACKAGE_PATH}"
+  needs:
+    - job: build
+      artifacts: true
