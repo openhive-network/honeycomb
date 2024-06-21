@@ -2,7 +2,6 @@
   "name": "@hiveio/honeycomb",
   "version": "0.0.1-LastGitTagPlaceholder.GitHashPlaceholder",
   "description": "Meta package pointing to the set of Hive-related packages using same versions of their dependencies",
-  "packageManager": "pnpm@9.1.1+sha256.9551e803dcb7a1839fdf5416153a844060c7bce013218ce823410532504ac10b",
   "files": [
     "src",
     "LICENSE.md",
@@ -12,6 +11,35 @@
     "type": "git",
     "url": "https://gitlab.syncad.com/hive/honeycomb.git"
   },
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "private": false,
+
+  "dependencies": {
+    "@hiveio/wax": "0.3.9-stable.240620105854",
+    "@hiveio/beekeeper": "1.27.5-rc0-stable.240620061159",
+    "@hiveio/workerbee": "0.4.1",
+    "@hiveio/hb-auth": "0.0.1-stable.240618113457"
+  },
+
+  "overrides": {
+    "@hiveio/beekeeper": "$@hiveio/beekeeper",
+    "@hiveio/wax": "$@hiveio/wax"
+  },
+  "pnpm": {
+    "overrides": {
+      "@hiveio/beekeeper": "$@hiveio/beekeeper",
+      "@hiveio/wax": "$@hiveio/wax"
+    }
+  },
+
+  "bundleDependencies": [
+    "@hiveio/wax",
+    "@hiveio/beekeeper",
+    "@hiveio/workerbee",
+    "@hiveio/hb-auth"
+  ],
+
   "exports": {
     "./beekeeper": {
       "node": {
@@ -76,24 +104,17 @@
     },
     "./package.json": "./package.json"
   },
-  "type": "module",
-  "license": "SEE LICENSE IN LICENSE.md",
-  "private": false,
-  "overrides": {
-    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
-    "@hiveio/wax": "0.3.8-stable.240604171105"
+
+  "scripts": {
+    "build": "echo Nothing to build..."
   },
-  "dependencies": {
-    "@hiveio/beekeeper": "1.27.5-rc7-stable.240530185524",
-    "@hiveio/wax": "0.3.8-stable.240604171105",
-    "@hiveio/hb-auth": "0.0.1-stable.240605130732",
-    "@hiveio/workerbee": "0.4.1"
-  },
+
   "engines": {
     "node": ">= 18"
   },
   "publishConfig": {
     "registry": "https://RegistryPlaceholder",
     "tag": "DistTagPlaceholder"
-  }
+  },
+  "packageManager": "pnpm@9.1.1+sha512.14e915759c11f77eac07faba4d019c193ec8637229e62ec99eefb7cf3c3b75c64447882b7c485142451ee3a6b408059cdfb7b7fa0341b975f12d0f7629c71195"
 }
